@@ -1,0 +1,154 @@
+/input/.xlintdepsrc.yml: |
+  output: json
+/input/package.json: |
+  {
+    "type": "module",
+    "devDependencies": {
+      "eslint": "10.13.0"
+    }
+  }
+/command/npm audit --json: |
+  {
+    "auditReportVersion": 2,
+    "vulnerabilities": {
+      "eslint": {
+        "name": "eslint",
+        "severity": "moderate",
+        "isDirect": true,
+        "via": [
+          "minimatch"
+        ],
+        "effects": [],
+        "range": "10.0.0-alpha.0 - 10.14.0",
+        "nodes": [
+          "node_modules/eslint"
+        ],
+        "fixAvailable": {
+          "name": "eslint",
+          "version": "10.15.0",
+          "isSemVerMajor": false
+        }
+      },
+      "minimatch": {
+        "name": "minimatch",
+        "severity": "moderate",
+        "isDirect": false,
+        "via": [
+          {
+            "source": 1244623,
+            "name": "minimatch",
+            "dependency": "minimatch",
+            "title": "minimatch has potential denial of service via globparts amplification",
+            "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+            "severity": "moderate",
+            "cwe": [
+              "CWE-405"
+            ],
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "range": ">=7.0.0 <11.0.1"
+          }
+        ],
+        "effects": [
+          "eslint"
+        ],
+        "range": "7.0.0 - 11.0.0",
+        "nodes": [
+          "node_modules/minimatch"
+        ],
+        "fixAvailable": {
+          "name": "eslint",
+          "version": "10.15.0",
+          "isSemVerMajor": false
+        }
+      }
+    },
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 2,
+        "high": 0,
+        "critical": 0,
+        "total": 2
+      },
+      "dependencies": {
+        "prod": 1,
+        "dev": 79,
+        "optional": 0,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 79
+      }
+    }
+  }
+/command/npm audit --json --omit=dev: |
+  {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0,
+        "total": 0
+      },
+      "dependencies": {
+        "prod": 1,
+        "dev": 79,
+        "optional": 0,
+        "peer": 0,
+        "peerOptional": 0,
+        "total": 79
+      }
+    }
+  }
+
+exitCode: 1
+output: |
+  {
+    "auditLevel": "info",
+    "exceptions": {
+      "unused": {
+        "dependenciesOf": [],
+        "modules": [],
+        "vulnerabilities": []
+      },
+      "used": {
+        "dependenciesOf": [],
+        "modules": [],
+        "vulnerabilities": []
+      }
+    },
+    "passed": false,
+    "summary": {
+      "critical": 0,
+      "expected": 0,
+      "high": 0,
+      "ignored": 0,
+      "info": 0,
+      "low": 0,
+      "moderate": 1,
+      "total": 1,
+      "unhandled": 1,
+      "unused": 0
+    },
+    "vulnerabilities": [
+      {
+        "disposition": "unhandled",
+        "fix": "yes",
+        "module": "minimatch",
+        "paths": [
+          "minimatch"
+        ],
+        "severity": "moderate",
+        "title": "minimatch has potential denial of service via globparts amplification",
+        "url": "https://github.com/advisories/GHSA-g3hv-75wg-m249",
+        "scope": "dev"
+      }
+    ]
+  }
