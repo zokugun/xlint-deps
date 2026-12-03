@@ -2,14 +2,15 @@ import type { AsyncDResult } from '@zokugun/xtry';
 import type { Options, Settings } from './types.js';
 
 import { isCI } from '@zokugun/cli-utils';
+import fse from '@zokugun/fs-extra-plus/async';
 import { isBoolean } from '@zokugun/is-it-type';
 import { ok } from '@zokugun/xtry';
-import process from 'node:process';
 
 import { loadConfig } from '#/utils/load-config.js';
 
-export async function configure(options: Options): AsyncDResult<Settings> {
-	const root = process.cwd();
+export async function configure(path: string, options: Options): AsyncDResult<Settings> {
+	const root = (await fse.isFile(path)) ? fse.parentPath(path) : path;
+
 	const configResult = await loadConfig(root);
 
 	if(configResult.fails) {

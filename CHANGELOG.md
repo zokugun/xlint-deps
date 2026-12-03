@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
 
+[Unreleased]
+------------
+
+### Added
+
+- pass files or directories to audit their vulnerabilities
+
 [v0.2.0] | 2026-12-03
 ---------------------
 

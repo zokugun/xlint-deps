@@ -60,7 +60,7 @@ await defineTestsWithInMemoryCommand(
 
 		return ok({
 			responses,
-			args: [manifest.options ?? {}]
+			args: [[], manifest.options ?? {}]
 		});
 	},
 	({ code, commands, output }, manifest) => {

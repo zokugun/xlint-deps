@@ -20,6 +20,7 @@ program
 	.addOption(createOption('-l, --level <level>', 'Minimum severity to report.').choices(['critical', 'high', 'info', 'low', 'moderate']))
 	.option('-p, --production', 'Skip dev dependencies.')
 	.option('--skip-optional', 'Skip optional dependencies.')
+	.argument('[files...]')
 	.action(audit);
 
 program.parse();
