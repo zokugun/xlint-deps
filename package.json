@@ -54,7 +54,7 @@
 		"watch:test": "tsc-watch -p test"
 	},
 	"dependencies": {
-		"@zokugun/cli-utils": "0.4.5",
+		"@zokugun/cli-utils": "0.4.6",
 		"@zokugun/fs-extra-plus": "0.8.1",
 		"@zokugun/is-it-type": "0.8.1",
 		"@zokugun/xtry": "0.12.2",
@@ -80,7 +80,7 @@
 		"@zokugun/eslint-config-ts": "0.3.2",
 		"@zokugun/tsc-leda": "0.9.5",
 		"@zokugun/vitest-toolkit": "0.4.1",
-		"eslint": "10.13.0",
+		"eslint": "10.16.0",
 		"fixpack": "4.0.0",
 		"husky": "9.1.7",
 		"lint-staged": "16.4.0",
@@ -93,16 +93,16 @@
 	},
 	"overrides": {
 		"@eslint/config-array": {
-			"minimatch": "11.0.1"
+			"minimatch": "11.0.8"
 		},
 		"@typescript-eslint/typescript-estree": {
-			"minimatch": "11.0.1"
+			"minimatch": "11.0.8"
 		},
 		"eslint": {
-			"minimatch": "11.0.1"
+			"minimatch": "11.0.8"
 		},
 		"eslint-plugin-import-x": {
-			"minimatch": "11.0.1"
+			"minimatch": "11.0.8"
 		},
 		"micromark-extension-math": {
 			"katex": "0.18.2"
