@@ -107,10 +107,10 @@ export function printReport(report: CompleteReport, settings: TuiSettings): DRes
 		const total = report.summary.expected + report.summary.unhandled;
 
 		if(total === 0) {
-			return ok('No vulnerabilities found.');
+			return ok('No vulnerabilities found.\n');
 		}
 		else {
-			return ok(`${total} vulnerabilities found.`);
+			return ok(`${total} vulnerabilities found.\n`);
 		}
 	}
 

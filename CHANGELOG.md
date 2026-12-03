@@ -13,6 +13,10 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 - report module range affected by the vulnerability
 - report what the fix will do
 
+### Added
+
+- add progress indicator
+
 [v0.1.0] | 2026-11-29
 ---------------------
 

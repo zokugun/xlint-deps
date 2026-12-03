@@ -3,13 +3,22 @@ import type { AuditResult, Settings } from './types.js';
 
 import { runNpmAudit } from './npm/runNpmAudit.js';
 import { parseNpmAuditOutput } from './npm/parseNpmAuditOutput.js';
+import { logger } from '@zokugun/cli-utils';
 
 export async function runAudit(settings: Settings, productionOnly: boolean): AsyncDResult<AuditResult> {
-	const result = await runNpmAudit(settings, productionOnly);
+	logger.showProgress('loading audit...');
 
-	if(result.fails) {
-		return result;
+	const runResult = await runNpmAudit(settings, productionOnly);
+
+	if(runResult.fails) {
+		logger.stopProgress();
+
+		return runResult;
 	}
 
-	return await parseNpmAuditOutput(result.value);
+	const parseResult = await parseNpmAuditOutput(runResult.value);
+
+	logger.stopProgress();
+
+	return parseResult;
 }
