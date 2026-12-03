@@ -1,3 +1,5 @@
+import type { SemVerRange } from 'verkit';
+
 export type CompleteReport = {
 	auditLevel: SeverityLevel;
 	error?: undefined;
@@ -34,7 +36,11 @@ export type ExpectedVulnerability = {
 	url: string;
 };
 
-export type FixAvailability = 'major' | 'no' | 'yes';
+export type FixAvailability = {
+	major: boolean;
+	moduleName?: string;
+	version?: string;
+};
 
 export type IncompleteReport = {
 	passed: false;
@@ -48,7 +54,8 @@ export type Report = CompleteReport | IncompleteReport;
 export type ReportedVulnerability = {
 	disposition: Disposition;
 	fix?: FixAvailability;
-	module: string;
+	moduleName: string;
+	moduleRange: SemVerRange;
 	paths: string[];
 	scope?: 'dev' | 'prod';
 	severity: SeverityLevel;

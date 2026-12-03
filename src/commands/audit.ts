@@ -1,6 +1,7 @@
 import type { Options } from '#/audit/types.js';
 
 import { logger, unwrapFatal } from '@zokugun/cli-utils';
+import { normalizeRange } from 'verkit';
 
 import { audit as doAudit } from '#/audit/audit.js';
 import { configure } from '#/audit/configure.js';
@@ -27,7 +28,13 @@ export async function audit(options: Options): Promise<void> {
 	}
 
 	if(settings.output.mode === 'json') {
-		logger.print(JSON.stringify(result.value, null, 2));
+		logger.print(JSON.stringify(result.value, (key, value) => {
+			if(key === 'moduleRange') {
+				return normalizeRange(value);
+			}
+
+			return value;
+		}, 2));
 	}
 	else {
 		logger.print(unwrapFatal(printReport(result.value, settings.output)));

@@ -141,8 +141,13 @@ output: |
     "vulnerabilities": [
       {
         "disposition": "unhandled",
-        "fix": "yes",
-        "module": "minimatch",
+        "fix": {
+          "major": false,
+          "moduleName": "eslint",
+          "version": "10.15.0"
+        },
+        "moduleName": "minimatch",
+        "moduleRange": ">=7.0.0 <11.0.1",
         "paths": [
           "minimatch"
         ],

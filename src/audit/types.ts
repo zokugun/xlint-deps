@@ -1,4 +1,5 @@
-import { SeverityLevel, ExpectedVulnerability } from '#/types.js';
+import type { SemVerRange } from 'verkit';
+import type { SeverityLevel, ExpectedVulnerability } from '#/types.js';
 
 export type AuditResult = {
 	vulnerabilities: Record<string, PackageVulnerability>;
@@ -8,6 +9,7 @@ export type Advisory = {
 	severity: SeverityLevel;
 	title: string;
 	url: string;
+	range: SemVerRange;
 };
 
 export type LockFilePackages = Record<string, { version?: string }>;
@@ -50,7 +52,7 @@ export type Settings = {
 	vulnerabilities: ExpectedVulnerability[];
 }
 
-export type TuiColumn = 'expected' | 'fix' | 'module' | 'paths' | 'scope' | 'severity' | 'title' | 'url';
+export type TuiColumn = 'expected' | 'fix' | 'module' | 'paths' | 'range' | 'scope' | 'severity' | 'title' | 'url';
 
 export type TuiSettings = {
 	columns: TuiColumn[];

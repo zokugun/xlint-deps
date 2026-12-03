@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
 
+[Unreleased]
+------------
+
+### Changed
+
+- report module range affected by the vulnerability
+- report what the fix will do
+
 [v0.1.0] | 2026-11-29
 ---------------------
 

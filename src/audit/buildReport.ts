@@ -127,7 +127,8 @@ export async function buildReport(audit: AuditResult, productionAdvisories: Reco
 			const vulnerability: ReportedVulnerability = {
 				disposition,
 				fix: normalizeFixAvailability(fixAvailability),
-				module: packageName,
+				moduleName: packageName,
+				moduleRange: advisory.range,
 				paths,
 				severity: advisory.severity,
 				title: advisory.title,

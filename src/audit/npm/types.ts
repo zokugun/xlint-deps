@@ -1,3 +1,4 @@
+import type { SemVerRange } from 'verkit';
 import type { SeverityLevel } from '#/types.js';
 
 export type AuditRaw = {
@@ -26,10 +27,11 @@ export type Vulnerability = {
 };
 
 export type VulnerabilityDetail = {
-  source: number;
-  title: string;
-  url: string;
-}
+	range: SemVerRange;
+	source: number;
+	title: string;
+	url: string;
+};
 
 export type VulnerabilityVia = {
 	dependency: string;

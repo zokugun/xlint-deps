@@ -7,12 +7,15 @@ import { ok } from '@zokugun/xtry';
 
 import { formatTable } from '#/utils/format-table.js';
 import { SEVERITY_RANK } from './constants.js';
+import { sortVulnerabilities } from './utils/sort-vulnerabilities.js';
+import { toHumanRange } from './utils/to-human-range.js';
 
 const COLUMN_LABELS = {
 	'expected': 'Ex.',
 	'fix': 'Fix',
 	'module': 'Module',
 	'paths': 'Paths',
+	'range': 'Range',
 	'scope': 'Scope',
 	'severity': 'Severity',
 	'title': 'Title',
@@ -22,7 +25,9 @@ const COLUMN_LABELS = {
 export function printReport(report: CompleteReport, settings: TuiSettings): DResult<string> {
 	const rows: string[][] = [[' ', ...settings.columns.map((header) => c.grey(COLUMN_LABELS[header]))]];
 
-	for(const vulnerability of Object.values(report.vulnerabilities)) {
+	const vulnerabilities = Object.values(report.vulnerabilities).sort(sortVulnerabilities);
+
+	for(const vulnerability of vulnerabilities) {
 		if(vulnerability.disposition === 'belowThreshold' || vulnerability.disposition === 'ignored') {
 			continue;
 		}
@@ -46,13 +51,26 @@ export function printReport(report: CompleteReport, settings: TuiSettings): DRes
 				}
 			}
 			else if(column === 'fix') {
-				row.push(vulnerability.fix ?? '');
+				if(vulnerability.fix) {
+					if(vulnerability.fix.version) {
+						row.push(`${vulnerability.fix.moduleName ? `${vulnerability.fix.moduleName}@` : ''}${vulnerability.fix.version}${vulnerability.fix.major ? ' (major)' : ''}`);
+					}
+					else {
+						row.push(vulnerability.fix.major ? 'major' : 'yes');
+					}
+				}
+				else {
+					row.push('no');
+				}
 			}
 			else if(column === 'module') {
-				row.push(vulnerability.module);
+				row.push(vulnerability.moduleName);
 			}
 			else if(column === 'paths') {
 				row.push(vulnerability.paths.join(', '));
+			}
+			else if(column === 'range') {
+				row.push(toHumanRange(vulnerability.moduleRange));
 			}
 			else if(column === 'scope') {
 				row.push(vulnerability.scope ?? '');

@@ -53,7 +53,7 @@ const CONFIG_FILES: Array<{ name: string; type?: 'json' | 'yaml' }> = [
 
 const DEFAULT_COLUMNS: TuiColumn[] = ['url', 'module', 'title', 'paths', 'severity', 'expected'];
 const SEVERITY_LEVELS = ['critical', 'high', 'info', 'low', 'moderate'];
-const TUI_COLUMNS = ['expected', 'fix', 'module', 'paths', 'scope', 'severity', 'title', 'url'];
+const TUI_COLUMNS = ['expected', 'fix', 'module', 'paths', 'range', 'scope', 'severity', 'title', 'url'];
 
 export async function loadConfig(fileRoot: string): AsyncDResult<Config> { // {{{
 	for(const { name, type } of CONFIG_FILES) {

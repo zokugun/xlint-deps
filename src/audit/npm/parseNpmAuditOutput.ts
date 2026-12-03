@@ -2,10 +2,10 @@ import type { AsyncDResult, Result } from '@zokugun/xtry';
 import type { AuditRaw } from './types.js';
 import type { Advisory, AuditResult } from '../types.js';
 
+import { isBoolean } from '@zokugun/is-it-type';
 import { err, ok, parseJSON, stringifyError } from '@zokugun/xtry';
 
 import { resolveVulnerabilityDetails } from './resolveVulnerabilityDetails.js';
-import { isBoolean } from '@zokugun/is-it-type';
 
 export async function parseNpmAuditOutput(output: string): AsyncDResult<AuditResult> {
 	const result = parseJSON(output) as Result<AuditRaw, SyntaxError>;
@@ -31,6 +31,7 @@ export async function parseNpmAuditOutput(output: string): AsyncDResult<AuditRes
 
 		for(const detail of details) {
 			advisories.push({
+				range: detail.range,
 				severity: vulnerability.severity,
 				title: detail.title,
 				url: detail.url,
